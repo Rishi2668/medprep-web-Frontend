@@ -1,0 +1,100 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  @apply m-0 bg-slate-100 text-slate-800 transition-colors duration-300 dark:bg-slate-950 dark:text-slate-100;
+  font-family: 'Segoe UI', 'Inter', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.glass-card {
+  @apply rounded-3xl border border-white/80 bg-white/90 p-5 shadow-soft backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl dark:border-slate-700/90 dark:bg-slate-900/90 dark:shadow-softDark;
+}
+
+.section-title {
+  @apply mb-3 text-base font-semibold tracking-tight text-slate-900 dark:text-white;
+}
+
+.dashboard-grid {
+  @apply grid grid-cols-1 gap-4 xl:grid-cols-12;
+}
+
+.dashboard-main {
+  @apply xl:col-span-8 space-y-4;
+}
+
+.dashboard-side {
+  @apply xl:col-span-4 space-y-4;
+}
+
+h1,
+h2,
+h3 {
+  color: #0f172a;
+  font-family: 'Segoe UI', 'Inter', 'Roboto', sans-serif;
+  font-weight: 700;
+}
+
+.dark h1,
+.dark h2,
+.dark h3 {
+  color: #ffffff;
+}
+
+p,
+label,
+span {
+  color: #1e293b;
+}
+
+.dark p,
+.dark label,
+.dark span {
+  color: #e2e8f0;
+}
+
+.heatmap-wrapper .react-calendar-heatmap .color-empty {
+  fill: #ecfdf3;
+}
+
+.dark .heatmap-wrapper .react-calendar-heatmap .color-empty {
+  fill: #334155;
+}
+
+.heatmap-wrapper .react-calendar-heatmap .color-scale-1 {
+  fill: #9af2bf;
+}
+
+.heatmap-wrapper .react-calendar-heatmap .color-scale-2 {
+  fill: #33c86f;
+}
+
+.heatmap-wrapper .react-calendar-heatmap .color-scale-3 {
+  fill: #0b8f44;
+}
+
+@keyframes pulseSoft {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  50% {
+    transform: translateY(-2px);
+    opacity: 0.92;
+  }
+}
+
+.animate-pulse-slow {
+  animation: pulseSoft 1.8s ease-in-out;
+}
