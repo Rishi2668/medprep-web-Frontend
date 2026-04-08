@@ -36,7 +36,21 @@ const QUOTES = [
   "Your future rank depends on today's discipline.",
   'Every question solved brings you closer to your dream seat.',
   'Do it tired. Do it bored. Do it anyway.',
+  'Revision today saves rank tomorrow.',
+  'One more block of questions — one step closer to INICET.',
+  'Discipline on boring days wins on exam day.',
 ]
+
+function pickNextMotivationQuote(current) {
+  if (QUOTES.length <= 1) return QUOTES[0]
+  let next = QUOTES[Math.floor(Math.random() * QUOTES.length)]
+  let guard = 0
+  while (next === current && guard < 30) {
+    next = QUOTES[Math.floor(Math.random() * QUOTES.length)]
+    guard += 1
+  }
+  return next
+}
 
 function Dashboard({ onLogout, user }) {
   const [stats, setStats] = useState({})
@@ -47,8 +61,7 @@ function Dashboard({ onLogout, user }) {
   const [questionTrend, setQuestionTrend] = useState([])
   const [progressTrend, setProgressTrend] = useState([])
   const [incorrectRevisions, setIncorrectRevisions] = useState([])
-  const [quoteIndex, setQuoteIndex] = useState(0)
-  const [quote, setQuote] = useState(QUOTES[0])
+  const [quote, setQuote] = useState(() => QUOTES[Math.floor(Math.random() * QUOTES.length)])
   const [loading, setLoading] = useState(false)
   const [examLoading, setExamLoading] = useState(false)
   const [revisionLoading, setRevisionLoading] = useState(false)
@@ -112,11 +125,7 @@ function Dashboard({ onLogout, user }) {
     try {
       await createPracticeSession(payload)
       await loadAllData()
-      setQuoteIndex((prev) => {
-        const next = (prev + 1) % QUOTES.length
-        setQuote(QUOTES[next])
-        return next
-      })
+      setQuote((current) => pickNextMotivationQuote(current))
       setError('')
     } catch (err) {
       setError(err.response?.data?.detail || 'Unable to save entry.')
@@ -130,6 +139,7 @@ function Dashboard({ onLogout, user }) {
     try {
       await createExamMark(payload)
       await loadAllData()
+      setQuote((current) => pickNextMotivationQuote(current))
       setError('')
     } catch (err) {
       setError(err.response?.data?.detail || 'Unable to save exam marks.')
@@ -152,6 +162,7 @@ function Dashboard({ onLogout, user }) {
     try {
       await createIncorrectRevision(payload)
       await loadAllData()
+      setQuote((current) => pickNextMotivationQuote(current))
       setError('')
     } catch (err) {
       setError(err.response?.data?.detail || 'Unable to save incorrect revisions.')
@@ -239,8 +250,8 @@ function Dashboard({ onLogout, user }) {
             <DailyReminderSettings />
             <DateRangeFilter range={range} setRange={setRange} onApply={handleApplyRange} />
             <AddPracticeForm onSubmit={handleAddPractice} loading={loading} />
-            <QuestionTargetBar todaysQuestions={stats.todays_questions || 0} target={10} />
-            <MotivationQuote quote={quote} />
+            <QuestionTargetBar todaysQuestions={stats.todays_questions || 0} target={200} />
+            <MotivationQuote key={quote} quote={quote} />
             <ExamMarksForm onSubmit={handleAddExamMark} loading={examLoading} />
             <IncorrectRevisionTracker
               data={incorrectRevisions}
@@ -253,7 +264,7 @@ function Dashboard({ onLogout, user }) {
               </h2>
               <p className="text-sm font-semibold text-slate-700 dark:text-slate-200">
                 Track questions daily, review incorrects every night, log mock marks weekly, and keep the streak
-                alive even on low-energy days with at least 10 questions.
+                alive even on low-energy days by chipping away at your daily target.
               </p>
             </div>
           </div>

@@ -1,4 +1,4 @@
-function QuestionTargetBar({ todaysQuestions, target = 10 }) {
+function QuestionTargetBar({ todaysQuestions, target = 200 }) {
   const normalized = Math.max(0, Math.min(100, (todaysQuestions / target) * 100))
   const left = Math.max(0, target - todaysQuestions)
 
